@@ -9,9 +9,15 @@ def page(browser, request):
 
     yield page
 
-    # TODO: если тест завершился с ошибкой, сохранить скриншот
-    # Подсказка: используйте request.node.rep_call.failed
-    # Скриншоты сохраняйте в папку screenshots/
+    if request.node.rep_call.failed:
+        os.makedirs("screenshots", exist_ok=True)
+
+        screenshot_path = os.path.join(
+            "screenshots",
+            f"{request.node.name}.png"
+        )
+
+        page.screenshot(path=screenshot_path, full_page=True)
 
     page.close()
 
